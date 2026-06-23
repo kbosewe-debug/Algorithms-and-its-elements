@@ -1,0 +1,43 @@
+ALGORITHM AnalyzeSentence
+VARIABLES:
+    char_count := 0
+    word_count := 1  // Start at 1 assuming there's at least one word
+    vowel_count := 0
+    current_char := ""
+
+BEGIN
+    // Read the very first character to start the process
+    Read(current_char)
+    
+    // Iteration: Loop until we hit the period
+    WHILE current_char != '.' DO
+        
+        // 1. Count every character we pass through
+        char_count := char_count + 1
+        
+        // 2. Selection: Check if the character is a space (signals a new word)
+        IF current_char == ' ' THEN
+            word_count := word_count + 1
+        END_IF
+        
+        // 3. Selection: Check if the character is a vowel
+        // (Make sure to check both lowercase and uppercase)
+        IF current_char == 'a' OR current_char == 'e' OR current_char == 'i' OR current_char == 'o' OR current_char == 'u' OR
+           current_char == 'A' OR current_char == 'E' OR current_char == 'I' OR current_char == 'O' OR current_char == 'U' THEN
+            vowel_count := vowel_count + 1
+        END_IF
+        
+        // Read the next character in the sentence
+        Read(current_char)
+        
+    END_WHILE
+    
+    // The loop stops when current_char == '.'
+    // We must count the period as part of the total character length
+    char_count := char_count + 1
+    
+    // Output the final results
+    Print("Length of the sentence (characters): ", char_count)
+    Print("Number of words: ", word_count)
+    Print("Number of vowels: ", vowel_count)
+END
